@@ -1,0 +1,200 @@
+# Build a Complete Odoo 20 MVP – College Complaint Management System
+
+Act as a Senior Odoo 20 Developer and Full-Stack Odoo Engineer.
+
+Build a complete, functional and professional **College Complaint Management System** using the Odoo 20 Framework.
+
+## 1. Technology Requirements
+- Odoo 20 Community Edition
+- Python for backend
+- PostgreSQL for database
+- XML for Odoo views and menus
+- CSS for UI styling
+- JavaScript / OWL where required
+- Git and GitHub for version control
+
+Do not build a standalone React application. The entire application must work as an Odoo module.
+
+## 2. Project Folder Structure
+
+Create the following module:
+
+college_complaint_management/
+
+- models/
+  - __init__.py
+  - complaint.py
+  - complaint_category.py
+- views/
+  - complaint_views.xml
+  - category_views.xml
+  - dashboard_views.xml
+  - menu_views.xml
+- security/
+  - ir.model.access.csv
+  - security.xml
+- data/
+  - sequence.xml
+- static/
+  - src/
+    - css/
+      - complaint.css
+    - js/
+      - dashboard.js
+    - xml/
+      - dashboard.xml
+- demo/
+  - complaint_demo.xml
+- __init__.py
+- __manifest__.py
+- README.md
+
+## 3. Main Features
+
+### A. Complaint Management
+Create complaint model with:
+- Complaint ID (automatic sequence)
+- Student Name
+- Student Email
+- Student Phone
+- Complaint Title
+- Complaint Description
+- Complaint Category
+- Submission Date
+- Assigned Staff
+- Priority (Low, Medium, High)
+- Status (New, In Progress, Resolved, Rejected)
+
+### B. Complaint Categories
+Create categories:
+- Academic
+- Infrastructure
+- Hostel
+- Transportation
+- Library
+- Other
+
+Allow administrators to add and edit categories.
+
+### C. Complaint Workflow
+- Students can submit complaints.
+- Admin can view all complaints.
+- Admin can assign complaints to staff.
+- Admin can change complaint status.
+- Display complaint creation and resolution dates.
+- Show clear success and error notifications.
+
+### D. Dashboard
+Create an attractive Odoo dashboard with:
+- Total Complaints
+- New Complaints
+- In Progress Complaints
+- Resolved Complaints
+- Rejected Complaints
+- Complaint statistics by category
+- Recent complaints
+
+Dashboard numbers must come from live PostgreSQL records through Odoo ORM. Do not use hardcoded numbers or static JSON for live data.
+
+## 4. UI/UX Requirements
+- Professional modern dashboard.
+- Consistent color scheme.
+- Responsive layout.
+- Proper spacing and alignment.
+- Clean navigation menus.
+- Attractive status badges.
+- Search, filter and group-by options.
+- Easy-to-use form and list views.
+- Follow Odoo 20 UI conventions.
+
+## 5. Input Validation
+Implement robust validation:
+- Student name is required.
+- Email must be valid.
+- Complaint title is required.
+- Complaint description is required.
+- Category is required.
+- Prevent duplicate submissions where appropriate.
+- Validate all important fields on the server side.
+- Show understandable error messages.
+
+## 6. Security
+Create suitable access rights:
+- Administrator: Full access.
+- Staff: View and update assigned complaints.
+- Student: Submit complaints and view their own complaints, if a student-facing interface is implemented.
+
+Use Odoo security groups and record rules. Never rely only on hiding buttons in the UI for access control.
+
+## 7. GitHub Collaboration Structure
+
+Prepare the project so three developers can work independently:
+
+- Member 1: Backend models and business logic.
+- Member 2: XML views, dashboard and CSS.
+- Member 3: Security, validation and testing.
+
+Keep code modular and avoid unnecessary changes to the same files.
+
+Include GitHub branch workflow instructions:
+- main
+- backend
+- frontend
+- integration
+
+Include instructions for Pull Requests, code review, merge conflict resolution and final integration.
+
+## 8. Testing
+- Test complaint creation.
+- Test required field validation.
+- Test email validation.
+- Test complaint status updates.
+- Test access permissions.
+- Test dashboard counts.
+- Test installation and module upgrade.
+- Fix all Python and XML errors.
+
+## 9. Installation
+Make sure the module can be installed in Odoo 20 Community Edition.
+
+Provide:
+- Correct __manifest__.py
+- Correct Python imports.
+- Correct XML references.
+- Correct security configuration.
+- Correct asset declarations.
+- Installation instructions for Windows.
+
+## 10. README.md
+Include:
+- Project title
+- Project description
+- Features
+- Technology stack
+- Folder structure
+- Installation instructions
+- Team member responsibilities
+- Screenshots section
+- GitHub collaboration instructions
+
+## 11. Important Development Rules
+- Use actual Odoo ORM models and PostgreSQL storage.
+- Do not use static JSON as the main database.
+- Do not create fake functionality.
+- Do not use a separate database outside Odoo.
+- Follow Odoo 20 coding conventions.
+- Do not overwrite existing estate or student_management modules.
+- Do not modify Odoo core files.
+- Do not claim features are complete unless implemented and tested.
+- Before finishing, verify every Python file, XML file, manifest and security CSV.
+
+## Final Deliverables
+1. Complete working Odoo 20 module.
+2. Professional dashboard.
+3. Working complaint management workflow.
+4. GitHub-ready source code.
+5. Installation guide.
+6. Testing report.
+7. Demo instructions.
+
+First inspect the installed Odoo 20 environment and existing addons paths. Then create the project in a separate custom addons directory. Do not overwrite existing projects. Build the application step by step and verify it works in Odoo.

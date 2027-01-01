@@ -1,0 +1,66 @@
+Act as a Senior Odoo 20 Security, Integration and QA Developer.
+
+Build the security and testing components for the College Complaint Management System.
+
+YOUR RESPONSIBILITY: Security, Access Rights, Integration and Testing.
+
+Create:
+
+security/
+- security.xml
+- ir.model.access.csv
+
+data/
+- sequence.xml
+
+demo/
+- complaint_demo.xml (optional demonstration records)
+
+Requirements:
+
+1. Create appropriate Odoo security groups:
+   - Complaint Administrator
+   - Complaint Staff
+   - Complaint Student
+
+2. Configure model access rights for:
+   - college.complaint
+   - college.complaint.category
+
+3. Implement record rules where appropriate:
+   - Students can access only their own complaints.
+   - Staff can access assigned complaints.
+   - Administrators can access all complaints.
+
+4. Configure complaint sequence.
+
+5. Validate security using different user accounts.
+
+6. Test:
+   - Complaint creation.
+   - Required field validation.
+   - Email validation.
+   - Duplicate prevention.
+   - Complaint status changes.
+   - Access restrictions.
+   - Dashboard statistics.
+   - Module installation and upgrade.
+
+7. Review integration requirements:
+   - Correct Python imports.
+   - Correct XML file references.
+   - Correct model names.
+   - Correct manifest dependencies.
+   - Correct asset paths.
+
+IMPORTANT:
+- Do not create or modify backend model files without coordinating with Member 1.
+- Do not redesign frontend files.
+- Do not modify Odoo core files.
+- Do not use hardcoded dashboard statistics.
+- Do not weaken access control to make tests pass.
+- Report all errors and their solutions.
+
+Provide a testing report and installation instructions.
+
+Work independently in the integration branch.

@@ -1,0 +1,66 @@
+Act as a Senior Odoo 20 Frontend Developer and UI/UX Designer.
+
+Build the complete frontend for an Odoo 20 College Complaint Management System.
+
+YOUR RESPONSIBILITY: XML Views, Dashboard UI, CSS and JavaScript/OWL where necessary.
+
+Create files inside college_complaint_management/:
+
+views/
+- complaint_views.xml
+- category_views.xml
+- dashboard_views.xml
+- menu_views.xml
+
+static/src/
+- css/complaint.css
+- js/dashboard.js
+- xml/dashboard.xml
+
+Requirements:
+
+1. Create professional Odoo list views.
+2. Create complaint form view.
+3. Create search view with filters:
+   - New
+   - In Progress
+   - Resolved
+   - Rejected
+   - High Priority
+
+4. Create category management views.
+5. Create intuitive menus:
+   - Dashboard
+   - Complaints
+   - Categories
+   - Reports
+
+6. Design an attractive dashboard with:
+   - Total Complaints
+   - New Complaints
+   - In Progress
+   - Resolved
+   - Rejected
+   - Recent Complaints
+
+7. Dashboard values must come from Odoo ORM methods, never hardcoded values or static JSON.
+
+8. UI requirements:
+   - Professional consistent color scheme.
+   - Responsive design.
+   - Proper spacing and alignment.
+   - Modern cards and status indicators.
+   - Clean navigation.
+   - Follow Odoo 20 UI conventions.
+
+9. Add correct asset declarations only after coordinating with the integration developer.
+
+IMPORTANT:
+- Do not create Python backend models.
+- Do not modify security files.
+- Use the exact model and field names agreed with Member 1.
+- Do not modify Odoo core files.
+- Make sure XML references are valid.
+- Provide screenshots and testing instructions.
+
+Work independently in the frontend branch.
