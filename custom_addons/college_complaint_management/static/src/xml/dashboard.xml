@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="college_complaint_management.Dashboard">
+        <div class="o_action o_ccms_action">
+            <div class="o_ccms_dashboard">
+                <!-- Header Banner -->
+                <header class="o_ccms_header">
+                    <div class="o_ccms_header_left">
+                        <div class="o_ccms_header_eyebrow">
+                            <span class="o_ccms_live_dot" aria-hidden="true"/>
+                            <span>Live ORM Overview</span>
+                            <span class="o_ccms_role_pill" t-out="this.roleLabel"/>
+                        </div>
+                        <h1 class="o_ccms_title">College Complaint Management</h1>
+                        <p class="o_ccms_subtitle">
+                            Monitor student complaints, track progress, and resolve issues faster.
+                        </p>
+                    </div>
+                    <div class="o_ccms_header_actions">
+                        <span t-if="this.state.lastUpdated" class="o_ccms_updated">
+                            <i class="oi oi-fw" data-icon="schedule" aria-hidden="true"/>
+                            Updated <t t-out="this.state.lastUpdated"/>
+                        </span>
+                        <button type="button"
+                                class="btn o_ccms_btn_ghost"
+                                t-att-disabled="this.state.loading or this.state.refreshing"
+                                t-on-click="() => this.onRefresh()">
+                            <i t-att-class="this.state.refreshing ? 'oi oi-fw o_ccms_spin' : 'oi oi-fw'"
+                               data-icon="refresh"
+                               aria-hidden="true"/>
+                            <span>Refresh</span>
+                        </button>
+                        <button type="button"
+                                class="btn o_ccms_btn_ghost"
+                                t-on-click="() => this.openReports()">
+                            <i class="oi oi-fw" data-icon="bar_chart" aria-hidden="true"/>
+                            <span>Reports</span>
+                        </button>
+                        <button type="button"
+                                class="btn o_ccms_btn_primary"
+                                t-on-click="() => this.openNewComplaint()">
+                            <i class="oi oi-fw" data-icon="add" aria-hidden="true"/>
+                            <span>New Complaint</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Loading State -->
+                <div t-if="this.state.loading" class="o_ccms_loading">
+                    <div class="o_ccms_kpi_grid">
+                        <div class="o_ccms_skeleton o_ccms_skeleton_card"/>
+                        <div class="o_ccms_skeleton o_ccms_skeleton_card"/>
+                        <div class="o_ccms_skeleton o_ccms_skeleton_card"/>
+                        <div class="o_ccms_skeleton o_ccms_skeleton_card"/>
+                        <div class="o_ccms_skeleton o_ccms_skeleton_card"/>
+                    </div>
+                    <div class="o_ccms_skeleton o_ccms_skeleton_panel mt-3"/>
+                </div>
+
+                <!-- Error State -->
+                <div t-elif="this.state.error" class="o_ccms_error_card" role="alert">
+                    <div class="o_ccms_error_icon">
+                        <i class="oi" data-icon="error" aria-hidden="true"/>
+                    </div>
+                    <div>
+                        <h3 class="o_ccms_error_title">Could not load complaint dashboard</h3>
+                        <p class="o_ccms_error_text" t-out="this.state.error"/>
+                        <button type="button"
+                                class="btn o_ccms_btn_primary mt-2"
+                                t-on-click="() => this.onRefresh()">
+                            <i class="oi oi-fw" data-icon="refresh" aria-hidden="true"/>
+                            <span>Try Again</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Content -->
+                <t t-else="">
+                    <!-- KPI Cards Grid -->
+                    <section class="o_ccms_kpi_grid" aria-label="Complaint summary statistics">
+                        <button type="button"
+                                class="o_ccms_kpi_card o_ccms_kpi_total"
+                                t-on-click="() => this.openComplaints([], 'All Complaints')">
+                            <div class="o_ccms_kpi_top">
+                                <span class="o_ccms_kpi_label">Total Complaints</span>
+                                <span class="o_ccms_kpi_icon">
+                                    <i class="oi" data-icon="inbox" aria-hidden="true"/>
+                                </span>
+                            </div>
+                            <div class="o_ccms_kpi_value" t-out="this.state.stats.total_complaints"/>
+                            <div class="o_ccms_kpi_foot">
+                                <span><t t-out="this.openCount"/> active in queue</span>
+                                <i class="oi oi-fw" data-icon="east" aria-hidden="true"/>
+                            </div>
+                        </button>
+
+                        <button type="button"
+                                class="o_ccms_kpi_card o_ccms_kpi_new"
+                                t-on-click="() => this.openComplaints([['state', '=', 'new']], 'New Complaints')">
+                            <div class="o_ccms_kpi_top">
+                                <span class="o_ccms_kpi_label">New</span>
+                                <span class="o_ccms_kpi_icon">
+                                    <i class="oi" data-icon="flag" aria-hidden="true"/>
+                                </span>
+                            </div>
+                            <div class="o_ccms_kpi_value" t-out="this.state.stats.new_complaints"/>
+                            <div class="o_ccms_kpi_foot">
+                                <span>Awaiting review</span>
+                                <i class="oi oi-fw" data-icon="east" aria-hidden="true"/>
+                            </div>
+                        </button>
+
+                        <button type="button"
+                                class="o_ccms_kpi_card o_ccms_kpi_progress"
+                                t-on-click="() => this.openComplaints([['state', '=', 'in_progress']], 'In Progress Complaints')">
+                            <div class="o_ccms_kpi_top">
+                                <span class="o_ccms_kpi_label">In Progress</span>
+                                <span class="o_ccms_kpi_icon">
+                                    <i class="oi" data-icon="schedule" aria-hidden="true"/>
+                                </span>
+                            </div>
+                            <div class="o_ccms_kpi_value" t-out="this.state.stats.in_progress_complaints"/>
+                            <div class="o_ccms_kpi_foot">
+                                <span>Currently being handled</span>
+                                <i class="oi oi-fw" data-icon="east" aria-hidden="true"/>
+                            </div>
+                        </button>
+
+                        <button type="button"
+                                class="o_ccms_kpi_card o_ccms_kpi_resolved"
+                                t-on-click="() => this.openComplaints([['state', '=', 'resolved']], 'Resolved Complaints')">
+                            <div class="o_ccms_kpi_top">
+                                <span class="o_ccms_kpi_label">Resolved</span>
+                                <span class="o_ccms_kpi_icon">
+                                    <i class="oi" data-icon="check_circle" aria-hidden="true"/>
+                                </span>
+                            </div>
+                            <div class="o_ccms_kpi_value" t-out="this.state.stats.resolved_complaints"/>
+                            <div class="o_ccms_kpi_foot">
+                                <span><t t-out="this.resolutionRate"/>% resolution rate</span>
+                                <i class="oi oi-fw" data-icon="east" aria-hidden="true"/>
+                            </div>
+                        </button>
+
+                        <button type="button"
+                                class="o_ccms_kpi_card o_ccms_kpi_rejected"
+                                t-on-click="() => this.openComplaints([['state', '=', 'rejected']], 'Rejected Complaints')">
+                            <div class="o_ccms_kpi_top">
+                                <span class="o_ccms_kpi_label">Rejected</span>
+                                <span class="o_ccms_kpi_icon">
+                                    <i class="oi" data-icon="cancel" aria-hidden="true"/>
+                                </span>
+                            </div>
+                            <div class="o_ccms_kpi_value" t-out="this.state.stats.rejected_complaints"/>
+                            <div class="o_ccms_kpi_foot">
+                                <span>Closed without action</span>
+                                <i class="oi oi-fw" data-icon="east" aria-hidden="true"/>
+                            </div>
+                        </button>
+                    </section>
+
+                    <!-- Secondary Insights Strip -->
+                    <section class="o_ccms_insight_strip">
+                        <div class="o_ccms_insight_item">
+                            <span class="o_ccms_insight_label">Resolution Rate</span>
+                            <div class="o_ccms_insight_bar_wrap">
+                                <div class="o_ccms_progress_track">
+                                    <div class="o_ccms_progress_fill o_ccms_fill_success"
+                                         t-att-style="'width: ' + this.resolutionRate + '%'"/>
+                                </div>
+                                <strong class="o_ccms_insight_num"><t t-out="this.resolutionRate"/>%</strong>
+                            </div>
+                        </div>
+                        <button type="button"
+                                class="o_ccms_insight_pill"
+                                t-on-click="() => this.openComplaints([['priority', '=', 'high']], 'High Priority Complaints')">
+                            <i class="oi oi-fw text-danger" data-icon="warning" aria-hidden="true"/>
+                            <span>High Priority</span>
+                            <strong class="o_ccms_pill_count" t-out="this.state.stats.high_priority_complaints"/>
+                        </button>
+                        <button type="button"
+                                class="o_ccms_insight_pill"
+                                t-on-click="() => this.openComplaints([['state', 'in', ['new', 'in_progress']]], 'Open Complaints')">
+                            <i class="oi oi-fw text-primary" data-icon="task" aria-hidden="true"/>
+                            <span>Open Queue</span>
+                            <strong class="o_ccms_pill_count" t-out="this.openCount"/>
+                        </button>
+                    </section>
+
+                    <!-- Analytics Panels -->
+                    <section class="o_ccms_analytics_grid">
+                        <!-- Category Breakdown -->
+                        <div class="o_ccms_panel">
+                            <div class="o_ccms_panel_head">
+                                <div>
+                                    <h2 class="o_ccms_panel_title">Complaints by Category</h2>
+                                    <p class="o_ccms_panel_sub">Click any category to filter complaints</p>
+                                </div>
+                                <span class="o_ccms_panel_badge">
+                                    <t t-out="this.categoryItems.length"/> categories
+                                </span>
+                            </div>
+                            <div t-if="this.categoryItems.length" class="o_ccms_cat_list">
+                                <button t-foreach="this.categoryItems"
+                                        t-as="cat"
+                                        t-key="cat.category_id"
+                                        type="button"
+                                        class="o_ccms_cat_row"
+                                        t-on-click="() => this.openCategoryComplaints(cat)">
+                                    <div class="o_ccms_cat_meta">
+                                        <span class="o_ccms_cat_name">
+                                            <t t-out="cat.category_name"/>
+                                            <span t-if="cat.category_code"
+                                                  class="o_ccms_cat_code"
+                                                  t-out="cat.category_code"/>
+                                        </span>
+                                        <span class="o_ccms_cat_count">
+                                            <strong t-out="cat.count"/>
+                                            <span class="text-muted"> (<t t-out="cat.sharePct"/>%)</span>
+                                        </span>
+                                    </div>
+                                    <div class="o_ccms_progress_track">
+                                        <div class="o_ccms_progress_fill o_ccms_fill_indigo"
+                                             t-att-style="'width: ' + cat.widthPct + '%'"/>
+                                    </div>
+                                </button>
+                            </div>
+                            <div t-else="" class="o_ccms_empty_inline">
+                                <i class="oi oi-2x text-muted mb-2" data-icon="folder" aria-hidden="true"/>
+                                <p class="mb-0 text-muted">No complaint categories found yet.</p>
+                            </div>
+                        </div>
+
+                        <!-- Priority & Status Distribution -->
+                        <div class="o_ccms_panel">
+                            <div class="o_ccms_panel_head">
+                                <div>
+                                    <h2 class="o_ccms_panel_title">Priority &amp; Status Breakdown</h2>
+                                    <p class="o_ccms_panel_sub">Distribution across visible records</p>
+                                </div>
+                            </div>
+
+                            <div class="o_ccms_section_label">Status Distribution</div>
+                            <div class="o_ccms_stacked_bar" role="img" aria-label="Status distribution bar">
+                                <t t-if="this.state.stats.total_complaints">
+                                    <t t-foreach="this.statusDistribution" t-as="seg" t-key="seg.key">
+                                        <div t-if="seg.count"
+                                             t-att-class="'o_ccms_stacked_seg ' + seg.barClass"
+                                             t-att-style="'width: ' + seg.pct + '%'"
+                                             t-att-title="seg.label + ': ' + seg.count + ' (' + seg.pct + '%)'"/>
+                                    </t>
+                                </t>
+                            </div>
+                            <div class="o_ccms_legend_grid">
+                                <div t-foreach="this.statusDistribution"
+                                     t-as="seg"
+                                     t-key="seg.key"
+                                     class="o_ccms_legend_item">
+                                    <span t-att-class="'o_ccms_legend_dot ' + seg.barClass"/>
+                                    <span class="o_ccms_legend_label" t-out="seg.label"/>
+                                    <strong class="o_ccms_legend_val" t-out="seg.count"/>
+                                </div>
+                            </div>
+
+                            <div class="o_ccms_divider"/>
+
+                            <div class="o_ccms_section_label">By Priority</div>
+                            <div class="o_ccms_cat_list">
+                                <button t-foreach="this.priorityItems"
+                                        t-as="prio"
+                                        t-key="prio.priority"
+                                        type="button"
+                                        class="o_ccms_cat_row"
+                                        t-on-click="() => this.openPriorityComplaints(prio)">
+                                    <div class="o_ccms_cat_meta">
+                                        <span t-att-class="'o_ccms_badge ' + prio.badgeClass"
+                                              t-out="prio.label"/>
+                                        <span class="o_ccms_cat_count">
+                                            <strong t-out="prio.count"/>
+                                            <span class="text-muted"> (<t t-out="prio.sharePct"/>%)</span>
+                                        </span>
+                                    </div>
+                                    <div class="o_ccms_progress_track">
+                                        <div t-att-class="'o_ccms_progress_fill ' + prio.barClass"
+                                             t-att-style="'width: ' + prio.widthPct + '%'"/>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Recent Complaints Table -->
+                    <section class="o_ccms_panel o_ccms_recent_panel">
+                        <div class="o_ccms_panel_head">
+                            <div>
+                                <h2 class="o_ccms_panel_title">Recent Complaints</h2>
+                                <p class="o_ccms_panel_sub">Latest submissions synced live from PostgreSQL</p>
+                            </div>
+                            <button type="button"
+                                    class="btn btn-sm o_ccms_btn_link"
+                                    t-on-click="() => this.openComplaints([], 'All Complaints')">
+                                View All
+                                <i class="oi oi-fw ms-1" data-icon="east" aria-hidden="true"/>
+                            </button>
+                        </div>
+
+                        <div t-if="this.state.stats.recent_complaints.length" class="o_ccms_table_wrap">
+                            <table class="o_ccms_table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Complaint</th>
+                                        <th>Student</th>
+                                        <th>Category</th>
+                                        <th>Assigned To</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Submitted</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="this.state.stats.recent_complaints"
+                                        t-as="rec"
+                                        t-key="rec.id"
+                                        class="o_ccms_table_row"
+                                        t-on-click="() => this.openComplaintRecord(rec.id)">
+                                        <td>
+                                            <span class="o_ccms_id_chip" t-out="rec.complaint_id"/>
+                                        </td>
+                                        <td class="o_ccms_col_title" t-out="rec.title"/>
+                                        <td t-out="rec.student_name"/>
+                                        <td>
+                                            <span class="o_ccms_cat_chip" t-out="rec.category_name || '-'"/>
+                                        </td>
+                                        <td class="text-muted">
+                                            <t t-out="rec.assigned_user_name || 'Unassigned'"/>
+                                        </td>
+                                        <td>
+                                            <span t-att-class="'o_ccms_badge ' + this.getPriorityBadgeClass(rec.priority)"
+                                                  t-out="this.getPriorityLabel(rec.priority)"/>
+                                        </td>
+                                        <td>
+                                            <span t-att-class="'o_ccms_badge ' + this.getStateBadgeClass(rec.state)"
+                                                  t-out="this.getStateLabel(rec.state)"/>
+                                        </td>
+                                        <td class="text-end text-muted text-nowrap"
+                                            t-out="this.formatDate(rec.submission_date)"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div t-else="" class="o_ccms_empty_state">
+                            <div class="o_ccms_empty_icon">
+                                <i class="oi" data-icon="check_circle" aria-hidden="true"/>
+                            </div>
+                            <h3 class="o_ccms_empty_title">No complaints yet</h3>
+                            <p class="o_ccms_empty_sub">
+                                Submit your first college complaint to see live analytics and status tracking here.
+                            </p>
+                            <button type="button"
+                                    class="btn o_ccms_btn_primary mt-2"
+                                    t-on-click="() => this.openNewComplaint()">
+                                <i class="oi oi-fw" data-icon="add" aria-hidden="true"/>
+                                <span>Submit Complaint</span>
+                            </button>
+                        </div>
+                    </section>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>
