@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_college_complaint_root"
+              name="Complaints"
+              groups="college_complaint_management.group_complaint_student"
+              sequence="45">
+
+        <menuitem id="menu_college_complaint_dashboard"
+                  name="Dashboard"
+                  action="action_college_complaint_dashboard"
+                  sequence="10"/>
+
+        <menuitem id="menu_college_complaint_list"
+                  name="Complaints"
+                  action="action_college_complaint"
+                  sequence="20"/>
+
+        <menuitem id="menu_college_complaint_categories"
+                  name="Categories"
+                  action="action_college_complaint_category"
+                  sequence="30"/>
+
+        <menuitem id="menu_college_complaint_reports"
+                  name="Reports"
+                  action="action_college_complaint_reports"
+                  sequence="40"/>
+    </menuitem>
+</odoo>
